@@ -1,101 +1,79 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRICKET</title>
 <style>
-body{margin:0;font-family:Arial;background:linear-gradient(#062b6b,#0a7a42);color:white;text-align:center;min-height:100vh}
-h1{font-size:55px;letter-spacing:4px;margin:35px 0 5px;text-shadow:3px 3px #000}
-.sub{opacity:.9;margin-bottom:25px}
-.box{background:rgba(0,0,0,.35);margin:15px;padding:18px;border-radius:18px}
-button{background:#ffcc00;border:0;padding:14px 20px;margin:6px;border-radius:12px;font-size:17px;font-weight:bold}
-button.sel{background:white;outline:4px solid #ffcc00}
-.big{background:#ff5722;color:white;width:85%;font-size:22px;padding:17px}
-#coin{font-size:80px;height:100px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;color:#fff;min-height:100vh;background:linear-gradient(rgba(0,0,20,.25),rgba(0,0,0,.88)),url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1200') center/cover fixed;text-align:center}
+h1{font-size:58px;letter-spacing:5px;margin:28px 0 0;text-shadow:0 4px 18px #000}
+.gold{color:#ffd700}.sub{letter-spacing:2px;font-size:13px;opacity:.95}
+.box{background:rgba(10,15,35,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);margin:14px;padding:16px;border-radius:20px;box-shadow:0 10px 30px #0008}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:1px solid #ffffff66;background:linear-gradient(180deg,#ffffff33,#00000055);color:#fff;padding:15px 8px;border-radius:14px;font-size:16px;font-weight:bold}
+button.sel{background:linear-gradient(180deg,#ffe066,#ff9800);color:#111;box-shadow:0 0 18px #ffd700}
+.big{width:88%;padding:18px;font-size:21px;background:linear-gradient(180deg,#ff7043,#d84315);border:0;box-shadow:0 8px 25px #000}
 .hide{display:none}
+#coin{width:130px;height:130px;margin:20px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9c4,#ffd700 45%,#b8860b);color:#6d4c00;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:bold;box-shadow:0 15px 35px #000,inset 0 0 0 8px #ffecb3}
+.spin{animation:spin 1.2s ease}@keyframes spin{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(720deg) scale(1.15)}100%{transform:rotateY(1440deg) scale(1)}}
 </style>
 </head>
 <body>
-
 <div id="home">
-<h1>🏏 CRICKET</h1>
-<div class="sub">Full Match • Toss • Batting • Bowling</div>
+<h1>CRICK<span class="gold">ET</span></h1>
+<div class="sub">FULL MATCH &nbsp;•&nbsp; TOSS &nbsp;•&nbsp; 3D ENTRY</div>
 
-<div class="box">
-<h2>Apni Team Chuno</h2>
-<div id="teams"></div>
-</div>
+<div class="box"><h2>🏏 Apni Team</h2><div class="grid" id="teams"></div></div>
+<div class="box"><h2>⚔️ Samne Wali Team</h2><div class="grid" id="opp"></div></div>
+<div class="box"><h2>Overs</h2>
+<button onclick="setOver(5,this)">5 OVERS</button>
+<button onclick="setOver(10,this)">10 OVERS</button>
+<button onclick="setOver(20,this)">20 OVERS</button></div>
 
-<div class="box">
-<h2>Samne Wali Team</h2>
-<div id="opp"></div>
-</div>
-
-<div class="box">
-<h2>Overs Chuno</h2>
-<button onclick="setOver(5,this)">5 Overs</button>
-<button onclick="setOver(10,this)">10 Overs</button>
-<button onclick="setOver(20,this)">20 Overs</button>
-</div>
-
-<button class="big" onclick="goToss()">TOSS KE LIYE JAO ➜</button>
+<button class="big" onclick="goToss()">MATCH SHURU KARO ➜</button>
 <p id="msg"></p>
 </div>
 
 <div id="toss" class="hide">
 <h1>TOSS</h1>
 <div class="box">
-<h2 id="matchName"></h2>
-<p id="overText"></p>
-<div id="coin">🪙</div>
-<h2 id="result">Heads ya Tails chuno</h2>
-<button onclick="doToss('Heads')">HEADS</button>
-<button onclick="doToss('Tails')">TAILS</button>
-<div id="choice" class="hide">
-<h2>Tum toss jeet gaye! Kya karoge?</h2>
+<h2 id="matchName"></h2><p id="overText"></p>
+<div id="coin">₹</div>
+<h2 id="result">Heads ya Tails?</h2>
+<button onclick="doToss('Heads')">👑 HEADS</button>
+<button onclick="doToss('Tails')">🪙 TAILS</button>
+<div id="choice" class="hide"><h2>Tum jeete! Kya karoge?</h2>
 <button onclick="finish('Batting')">🏏 BATTING</button>
-<button onclick="finish('Bowling')">⚾ BOWLING</button>
-</div>
+<button onclick="finish('Bowling')">⚾ BOWLING</button></div>
 <p id="final"></p>
 </div>
-<button onclick="location.reload()">⬅ Wapas</button>
+<button onclick="location.reload()">⬅ WAPAS</button>
 </div>
 
 <script>
-let teams=["🇮🇳 India","🇦🇺 Australia","🏴 England","🇵🇰 Pakistan","🇳🇿 New Zealand","🇿🇦 South Africa"];
-let my="",op="",overs=0;
-
+let teams=["🇮🇳 India","🇦🇺 Australia","🏴 England","🇵🇰 Pakistan","🇳🇿 New Zealand","🇿🇦 South Africa"],my="",op="",overs=0;
 teams.forEach(t=>{
- let b=document.createElement("button");b.innerText=t;
- b.onclick=()=>{my=t;[...b.parentNode.children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};
- document.getElementById("teams").appendChild(b);
-
- let c=document.createElement("button");c.innerText=t;
- c.onclick=()=>{op=t;[...c.parentNode.children].forEach(x=>x.classList.remove("sel"));c.classList.add("sel")};
- document.getElementById("opp").appendChild(c);
+ let b=document.createElement("button");b.innerText=t;b.onclick=()=>{my=t;[...teamsEl.children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};teamsEl.appendChild(b);
+ let c=document.createElement("button");c.innerText=t;c.onclick=()=>{op=t;[...opp.children].forEach(x=>x.classList.remove("sel"));c.classList.add("sel")};opp.appendChild(c);
 });
-
-function setOver(o,b){overs=o;[...b.parentNode.children].forEach(x=>{if(x.tagName=="BUTTON")x.classList.remove("sel")});b.classList.add("sel")}
-
+const teamsEl=document.getElementById("teams");
+function setOver(o,b){overs=o;[...b.parentNode.querySelectorAll("button")].forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}
 function goToss(){
- if(!my||!op||!overs){msg.innerText="⚠️ Team, samne wali team aur overs, teeno chuno";return}
+ if(!my||!op||!overs){msg.innerText="⚠️ Team, samne wali team aur overs chuno";return}
  if(my==op){msg.innerText="⚠️ Dono team ek hi nahi ho sakti";return}
  home.classList.add("hide");toss.classList.remove("hide");
- matchName.innerText=my+" vs "+op;
- overText.innerText=overs+" Overs ka match";
+ matchName.innerText=my+"  VS  "+op;overText.innerText=overs+" Overs ka match";
 }
-
 function doToss(pick){
- coin.innerText="🌀";result.innerText="Coin ghum raha hai...";
+ coin.classList.remove("spin");void coin.offsetWidth;coin.classList.add("spin");
+ result.innerText="Coin hawa me hai...";
  setTimeout(()=>{
   let r=Math.random()<.5?"Heads":"Tails";
-  coin.innerText=r=="Heads"?"👑":"🪙";
-  if(r==pick){result.innerText=r+" aaya! Tum jeete 🎉";choice.classList.remove("hide")}
+  coin.innerText=r=="Heads"?"👑":"₹";
+  if(r==pick){result.innerText=r+" aaya! Tum toss jeete 🎉";choice.classList.remove("hide")}
   else{result.innerText=r+" aaya! "+op+" toss jeeti";final.innerText=op+" ne Batting chuni. Tum Bowling karoge."}
  },1200);
 }
-
-function finish(x){final.innerText="Done! Tumne "+x+" chuni. Part 2 me yahi se entry chalu hogi."}
+function finish(x){final.innerText="✅ Done! Tumne "+x+" chuni. Part 2 me yahi se dono team ki entry hogi."}
 </script>
 </body>
 </html>
